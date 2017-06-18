@@ -29,6 +29,6 @@ In addition, there are various utility scripts for:
 ## More Information
 
 See the following files for more information:
-- install.txt: Installing the autograde5 system
+- [Installation](https://github.com/edparrish/autograder/wiki/Installation): Installing the autograde5 system
 - grading.txt: Tutorial on writing grading scripts
 - design.txt: Design overview and notes
