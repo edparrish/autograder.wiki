@@ -86,7 +86,7 @@ After individual tests then run group tests such as cheating detection like MOSS
 
 ## Module Design Description
 
-AutoGrader version 5 has six main modules organized as classes:
+AutoGrader version 5 has these main modules organized as classes:
 1. [`Preparer`](#1-preparer): Downloads and sets-up student files for grading and review.
 2. [`Grader`](#2-grader): Runs individual tests and records errors, generating a grade log.
 3. [`TestCase`](#3-testcase): Apply a test case to a file.
