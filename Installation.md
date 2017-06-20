@@ -37,5 +37,5 @@ c. $token
 
 7. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the canvasAPI.php file and assign it to `$token`.
 
-8. Some test cases may use a database, like `TestCodeLab`. To set up the database, fill in the data in `dbconvars.php`.
+8. Some test cases may use a database, like the database test cases and `TestCodeLab`. To set up the database, fill in the data in `dbconvars.php`.
 
