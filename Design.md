@@ -20,7 +20,7 @@ Autograde5 is the fifth major version of a testing framework for automatically g
 
 ## General Grading Process
 
-1. Download submissions from a Learning Management System (LMS) like Blackboard and Canvas. (Manager UI)
+1. Download submissions from a Learning Management System (LMS) like Blackboard and Canvas. (`manager.html`)
 2. Organize data into assignment and student folders. (`foldermaker.php`)
 3. Setup each student folder by unzipping files, etc. (`Preparer`)
 4. Run automatic grading using scripts for each requirement: (`Grader`)
@@ -30,7 +30,7 @@ Autograde5 is the fifth major version of a testing framework for automatically g
   d. Aggregate and analyze individual results. (`Evaluator`)
 5. Facilitate human review and correct machine evaluation errors. (`Reviewer`)
 6. Evaluate and summarize aggregate results. (`Analyzer`)
-7. Report results back to student. (Manager UI)
+7. Report results back to student. (`manager.html`)
 
 ## High-Level Design
 
