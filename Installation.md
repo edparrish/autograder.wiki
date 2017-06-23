@@ -6,7 +6,7 @@ To install the web server, PHP and MySQL, I suggest using [XAMPP](https://www.ap
 
 ## Installing the Grading System
 
-1. Create or locate a folder that is accessible by the web server for the grading system files. For example, I added the following to the httpd.conf file in the ScriptAlias area:
+1. Create or locate a folder that is accessible by the web server for the grading system files. For example, I added the following to the `httpd.conf` file in the `ScriptAlias` area:
 
         Alias /tools "C:/Courses/tools"
         <Directory "C:/Courses/tools">
