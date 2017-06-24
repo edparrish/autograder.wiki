@@ -27,7 +27,7 @@ Autograde5 is the fifth major version of a testing framework for automatically g
 > 1. Select file(s) to grade. (`FileFinder`)
 > 2. Load file contents and filter as needed. (`FileContents`)
 > 3. Apply test cases assigning points and message to each error. (`TestCase`)
-> 4. Aggregate and analyze individual results. (`Evaluator`)
+> 4. Aggregate and analyze section results. (`Evaluator`)
 5. Facilitate human review and correct machine evaluation errors. (`Reviewer`)
 6. Evaluate and summarize aggregate results. (`Analyzer`)
 7. Report results back to student. (`manager.html`)
