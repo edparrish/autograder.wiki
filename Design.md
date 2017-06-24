@@ -96,8 +96,8 @@ AutoGrader version 5 has these main modules organized as classes:
 7. [`Analyzer`](#7-analyzer): Analyzes and reports aggregate data and statistics.
 
 These modules use other classes including:
-1. `DirectoryIterator`: Responsible for accessing each student's work.
-2. `TestResult`: Maintains the test results such as error lists.
+-`DirectoryIterator`: Responsible for accessing each student's work.
+-`TestResult`: Maintains the test results such as error lists.
 
 The modules are discussed in the following sections.
 
