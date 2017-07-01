@@ -324,4 +324,4 @@ An evaluator also ends one section of the test and allows you to go on to test o
 
 We may finish a script by calling the `reportOverall()` method of `Grader` to provide a comment based on an overall percentage. This provides an "executive summary" for the student.
 
-See the complete test script in the file: [script-hello.php](.../blob/master/test/script-hello.php).
+See the complete test script in the file: [script-hello.php](../../blob/master/test/script-hello.php).
