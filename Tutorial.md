@@ -92,7 +92,7 @@ This section describes how to create tests for a student submission.
 
 The test of a students work contains one or more test cases. The test cases are subclasses of class `TestCase`. We will look at several examples of `TestCase` subclasses. File `testcase.php` has all the documentation.
 
-The Grader class has three functions for executing a `TestCase`. When executing a `TestCase`, the `Grader` records the results of the testing such as scores and messages in a `TestResult` object. The documentation for each function is shown below.
+The Grader class has four functions for executing a `TestCase`. When executing a `TestCase`, the `Grader` records the results of the testing, such as scores and messages, in a `TestResult` object. The documentation for each function is shown below.
 
         /**
             Run a TestCase and record test items in $this->results.
@@ -147,7 +147,7 @@ We use these functions when developing the scripts to test a student's work. In 
 5. [Check the source code file for required elements.](#5-check-the-source-code-file-for-any-required-elements)
 6. [Evaluate and score the combined test results.](#6-evaluate-and-score-the-combined-test-cases)
 
-Some of the steps are optional. We will cover these steps in the following sections.
+We will cover these steps in the following sections. Some of the steps are optional.
 
 ## 1. Find the file to grade
 
@@ -178,7 +178,7 @@ As an example of calling the function:
     $contentRE = "/\bHell?o\b/";
     $testFile = $this->findClosestFile($fileName, $glob, $contentRE);
 
-If we want to record the test file selected in the grade log, we may use the Grader method `writeGradeLog()`. All files ending in ".log" are collected into one grade.log file at the end of testing.
+If we want to record the test file selected in the grade log, we may use the `Grader` method `writeGradeLog()`. All files ending in ".log" are collected into one grade.log file at the end of testing.
 
     $this->writeGradeLog("Testing file $testFile\n");
 
@@ -192,9 +192,9 @@ Compiling is a two step process.
 
         $tc = new TestCompileCPP($testFile);
 
-    The `TestCompileCPP` is a `TestCase` subclass that knows how to compile C++ files. The `TestCase` subclasses are the various testing modules available to the autograde system.
+    The `TestCompileCPP` is a `TestCase` subclass that knows how to compile C++ files. A similar `TestCompileJava` exists for Java code files. The `TestCase` subclasses are the various testing modules available to the autograde system.
 
-2. The second step is to execute the `TestCompileCPP` object and record test results using one of there following functions like:
+2. The second step is to execute the `TestCompileCPP` object and record test results using one of the `Grader` functions like:
 
         $compiles = $this->run($tc);
         $pts = 5;
