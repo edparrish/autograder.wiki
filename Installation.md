@@ -24,6 +24,6 @@ To install the web server, PHP and MySQL, I suggest using [XAMPP](https://www.ap
 6. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
     [https://cabrillo.instructure.com/api/v1]
 
-7. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the canvasAPI.php file and assign it to `$token`.
+7. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
 8. Some test cases may use a database, like `TestCodeLab` and `TestCompareSQL`. To set up the database, fill in the data in `dbconvars.php` located in the includes folder. You need to set up a database account for access by the script.
