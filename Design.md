@@ -25,8 +25,8 @@ Autograder is the fifth major version of a testing framework for automatically g
 - css: CSS files
 - js: javascript files
 - doc: project documentation
-- includes: additions to main modules by me
-- libs: php includes not by me
+- includes: additions to main modules by the authors
+- libs: php includes not by the authors
 - test: test files and subfolders
 
 ## General Grading Process
