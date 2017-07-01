@@ -18,8 +18,8 @@ To install the web server, PHP and MySQL, I suggest using [XAMPP](https://www.ap
 
 5. Setup the manager.html page by opening the canvasAPI.php file in the "ajax" subfolder and updating the following as described below.
 
-    a. $canvasDomain
-    b. $token
+        a. $canvasDomain
+        b. $token
 
 6. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
     [https://cabrillo.instructure.com/api/v1]
