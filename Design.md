@@ -1,8 +1,8 @@
-# Design
+# Autograder Design Notes
 
 ## Introduction
 
-Autograde5 is the fifth major version of a testing framework for automatically grading student homework for Computer Science classes. The Autograder work originally started around August 2003. Autograder was inspired by JUnit as originally written by Erich Gamma and Kent Beck. Its purpose is to automatically grade and evaluate student programming assignments while facilitating human intervention and supporting decisions on the final grade for an assignment.
+Autograder is the fifth major version of a testing framework for automatically grading student homework for Computer Science classes. The Autograder work originally started around August 2003. Autograder was inspired along the way by JUnit as originally written by Erich Gamma and Kent Beck. Its purpose is to automatically grade and evaluate student programming assignments while facilitating human intervention and supporting decisions on the final grade for an assignment.
 
 ## Design Goals
 
@@ -18,23 +18,34 @@ Autograde5 is the fifth major version of a testing framework for automatically g
 – Basic assessment management reporting facility
 - Robograde option where students promptly get automated feedback (new)
 
+## Folder Structure
+
+-ROOT_DIR: where the main modules are located
+-ajax: php for ajax like canvasAPI, etc.
+-css: CSS files
+-js: javascript files
+-doc: project documentation
+-includes: additions to main modules by me
+-libs: php includes not by me
+-test: test files and subfolders
+
 ## General Grading Process
 
-1. Download submissions from a Learning Management System (LMS) like Blackboard or Canvas. (`manager.html`)
+1. Download submissions from a Learning Management System (LMS) like Blackboard and Canvas. (`manager.html`)
 2. Organize data into assignment and student folders. (`foldermaker.php`)
 3. Setup each student folder by unzipping files, etc. (`Preparer`)
 4. Run automatic grading using scripts for each requirement: (`Grader`)
-> 1. Select file(s) to grade. (`FileFinder`)
-> 2. Load file contents and filter as needed. (`FileContents`)
-> 3. Apply test cases assigning points and message to each error. (`TestCase`)
-> 4. Aggregate and analyze section results. (`Evaluator`)
+  a. Select file(s) to grade. (`FileFinder`)
+  b. Load file contents and filter as needed. (`FileContents`)
+  c. Apply test cases assigning points and message to each error. (`TestCase`)
+  d. Aggregate and analyze individual results. (`Evaluator`)
 5. Facilitate human review and correct machine evaluation errors. (`Reviewer`)
 6. Evaluate and summarize aggregate results. (`Analyzer`)
 7. Report results back to student. (`manager.html`)
 
 ## High-Level Design
 
-Autograde5 is based on a series of test cases implemented as subclasses of `TestCase`. Each of the test cases are reusable on many different assignments. A grading framework enables the application of these test cases.
+Autograder is based on a series of test cases implemented as subclasses of `TestCase`. Each of the test cases are reusable on many different assignments. A grading framework enables the application of these test cases.
 
 The grading framework is controlled by the `Grader` object. The `Grader` object has a `runTest()` method that runs tests on each student and creates a grade log of results.
 
@@ -96,8 +107,8 @@ AutoGrader version 5 has these main modules organized as classes:
 7. [`Analyzer`](#7-analyzer): Analyzes and reports aggregate data and statistics.
 
 These modules use other classes including:
-- `DirectoryIterator`: Responsible for accessing each student's work.
-- `TestResult`: Maintains the test results such as error lists.
+1. `DirectoryIterator`: Responsible for accessing each student's work.
+2. `TestResult`: Maintains the test results such as error lists.
 
 The modules are discussed in the following sections.
 
@@ -152,7 +163,7 @@ Analyzes and reports aggregate data and statistics.
 
 - Added and updated documents in docs folder:
     - README.txt: Intro and list of useage documentation
-    - install.txt: Installing the autograde5 system
+    - install.txt: Installing the Autograder system
     - grading.txt: Tutorial on writing grading scripts
     - design.txt: Design overview and notes
     - cookbook.txt: Common grading script techniques and snippets
