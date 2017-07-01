@@ -1,4 +1,4 @@
-# Grading
+# Grading Script Tutorial
 
 This page describes how to write a simple grading script.
 
@@ -6,9 +6,9 @@ This page describes how to write a simple grading script.
 
 1. Choose an assignment folder on a computer to store student work.
 
-2. Download the student submissions into the assignment folder using the manager.html page, or from Canvas directly.
+2. Download the student submissions into the assignment folder using the `manager.html` page, or directly from your Learning Management System (LMS) like Canvas.
 
-3. Run the foldermaker.php script. This script makes folders for each student and places their files into those folders. For example:
+3. Run the `foldermaker.php` script. This script makes folders for each student and places their files into those folders. For example:
 
         foldermaker.php path/to/test/directory path/to/student/files
 
@@ -32,18 +32,19 @@ This page describes how to write a simple grading script.
 
 ## Creating a Grading Script
 
-1. Choose a folder to store grading scripts like `scripts`.
+1. Choose a folder to store grading scripts like: `scripts`.
 
 2. Start a file with a structure like the following:
 
         <?php
-        include_once("/Courses/tools/autograde5/grader.php");
+        // Absolute path to grader superclass
+        include_once "/path/to/autograder/code/grader.php";
         // Absolute path to student submissions
         define("TEST_DIR", "/Courses/tools/autograde5/testcpp");
         // Other string constants defined here
 
         $students = null; // for all students
-        //$students = array("asn01"); // list student folders to test
+        //$students = array("parrished"); // list student folders to test
 
         class GradeRunner extends Grader {
             // Test commands to run for each student submission.
@@ -58,10 +59,12 @@ This page describes how to write a simple grading script.
         ?>
 
 2. Include the path the to grader.php file into the script like:
-        include_once("C:/Courses/tools/autograde5/grader.php");
+
+        include_once "/Courses/tools/autograde5/grader.php" ;
 
 3. Define a string constant for a test directory like:
-        define("TEST_DIR", "C:/Courses/tools/autograde5/testcpp");
+
+        define("TEST_DIR", "/path/to");
 
 4. Create a grading class extending grader like:
 
@@ -71,10 +74,15 @@ This page describes how to write a simple grading script.
 
 5. Inside the grading class define a function named "test" (without the quotes) where the test commands are placed for testing each student submission.
 
-For a full example grading file see the example files:
+        class GradeRunner extends Grader {
 
-- script-template.php
-- script-hello.php
+        }
+
+
+For a full example grading file see the example files in the test folder:
+
+- `script-hello.php`
+- `script-template.php`
 
 ## Running Test Commands
 
@@ -222,7 +230,7 @@ We now run the compiled file with defined input and save the output. The `Grader
 
 The `$testCmd` variable is the command you would use if running at the command line in a terminal window. Like most grading systems, we use input and output redirection at the command line. For example, if we wanted to run the hello executable file with input redirection from an input file, we would type:
 
-    $this->runLogCmd("hello < ../../docs/input1.txt");
+    $this->runLogCmd("hello < ../../files/input1.txt");
 
 Oftentimes, students do not use the correct file name. Also, students may put their work in subfolders. Thus we can capture the correct filename from our `$testFile` variable from step 1 with some PHP commands like:
 
@@ -234,7 +242,7 @@ Oftentimes, students do not use the correct file name. Also, students may put th
 Once we know the executable pathname, we construct a more robust output command and call the `runLogCmd()` function like:
 
     // Execute with predefined input.
-    $cmd = "$exe < ../../docs/input1.txt";
+    $cmd = "$exe < ../../files/input1.txt";
     $this->runLogCmd($cmd, "out.log", true, 5);
 
 Usually, we want to try to run the file only if the code compiled. We can start with a simple test of the `compiles` property set by `TestCompileCPP`. Then include the rest of the code for a script with all the options like:
@@ -245,7 +253,7 @@ Usually, we want to try to run the file only if the code compiled. We can start 
         if ($path == NULL) $path =".";
         $exe = $path.DIRECTORY_SEPARATOR."$baseName.exe";
         // Execute with predefined input.
-        $cmd = "$exe < input1.txt";
+        $cmd = "$exe < ../../files/input1.txt";
         $this->runLogCmd($cmd, "out1.log", true, 3);
     //...
 
@@ -261,7 +269,7 @@ Before we apply a test case, we find it convenient to load the output file into 
 
 A `FileContents` object allows us to preprocess the data file (`out1.log`) to prepare it for testing. As an example, when we execute the `runLogCmd()` function, it adds the following identifying information to the start of the file:
 
-    *Command: .\hello.exe < input.txt
+    *Command: .\hello.exe < ../../input/input1.txt
     Results: (out1.log)
 
 
@@ -274,7 +282,7 @@ The `FileContents` class has several other methods for manipulating the contents
 We can apply many test cases to the output. A fairly easy test case is to compare the student output against a the output of the instructor's solution using `TestCompareFiles`.
 
     // Compare student output against instructor's solution output
-    $outFC1 = new FileContents("../../docs/output1.txt");
+    $outFC1 = new FileContents("../../files/compare1.txt");
     $tc = new TestCompareFiles($fc1, $outFC1);
     $this->fail($tc, -6, "Wrong output for: $testFile");
 
