@@ -142,7 +142,7 @@ We use these functions when developing the scripts to test a student's work. In 
 
 1. [Find the file to grade.](#1-find-the-file-to-grade)
 2. [Compile source code (for compiled languages).](#2-compile-source-code)
-3. [Run compiled program with defined input and save the output.](#3-run-compiled-program-with-defined-input-and-save-the-output)
+3. [Run the compiled program with defined input and save the output.](#3-run-the-compiled-program-with-defined-input-and-save-the-output)
 4. [Check the output and comment on problems.](#4-check-the-output-and-comment-on-problems)
 5. [Check the source code file for required elements.](#5-check-the-source-code-file-for-any-required-elements)
 6. [Evaluate and score the combined test results.](#6-evaluate-and-score-the-combined-test-cases)
@@ -201,20 +201,20 @@ Compiling is a two step process.
         $compiles = $this->pass($tc, $pts, "Compiled $testFile");
         $compiles = $this->fail($tc, -$pts, "Did not compile: $testFile");
 
-    The variable $pts in the above represent the number of points to add. Use a negative value to take off points.
+    The variable `$pts` in the above represent the number of points to add if the test case passes or fails. Use a negative value to subtract points as shown.
 
     We may nest test cases in the function calls to both create and execute a test case like:
 
         $compiles = $this->run(new TestCompileCPP($testFile));
 
-    If we want to remove all compiled files before compiling, we may call the deleteGlobRec() function like the following:
+    If we want to remove all compiled files before compiling, we may call the `deleteGlobRec()` utility function like the following:
 
         deleteGlobRec("*.[eE][xX][eE]", $this->dir); // Windows executable
         deleteGlobRec("*.o", $this->dir);   // Object files
 
     The function `deleteGlobRec()` is documented in the `util.php` file.
 
-## 3. Run compiled program with defined input and save the output.
+## 3. Run the compiled program with defined input and save the output.
 
 We now run the compiled file with defined input and save the output. The `Grader` class has a function to run and log commands.
 
@@ -230,7 +230,7 @@ We now run the compiled file with defined input and save the output. The `Grader
      */
     function runLogCmd($testCmd, $outFile="out.log", $cond=true, $timeout=5)
 
-The `$testCmd` variable is the command you would use if running at the command line in a terminal window. Like most grading systems, we use input and output redirection at the command line. For example, if we wanted to run the hello executable file with input redirection from an input file, we would type:
+The `$testCmd` variable is the command you would use if running at the command line in a terminal window. Like most grading systems, **Autograder** uses input and output redirection at the command line. For example, if we wanted to run the `hello` executable file with input redirection from an input file, we would type:
 
     $this->runLogCmd("hello < ../../files/input1.txt");
 
@@ -259,11 +259,11 @@ Usually, we want to try to run the file only if the code compiled. We can start 
         $this->runLogCmd($cmd, "out1.log", true, 3);
     //...
 
-The output from running the command is saved in the `out2.log` file, which we can examine for correctness as shown in the next section.
+The output from running the command is saved in the `out1.log` file, which we can examine for correctness as shown in the next section.
 
 ## 4. Check the output and comment on problems.
 
-We use one or more test cases to check the output, assign a score, and comment on problems. The test cases are subclasses of class `TestCase`. We will look at several examples of TestCase subclasses in this section. File `testcase.php` has all the documentation.
+We use one or more test cases to check the output, assign a score, and comment on problems. The test cases are subclasses of class `TestCase`. We look at several examples of `TestCase` subclasses in this section. File `testcase.php` has all the documentation.
 
 Before we apply a test case, we find it convenient to load the output file into a `FileContents` object.
 
@@ -275,13 +275,13 @@ A `FileContents` object allows us to preprocess the data file (`out1.log`) to pr
     Results: (out1.log)
 
 
-We do not want these information lines to interfere with our test cases. Thus, we remove the first three lines of the data file with a command:
+We do not want these lines of information to interfere with our test cases. Thus, we remove the first three lines of the data file with a command:
 
     $fc1->removeLines(0, 3);
 
 The `FileContents` class has several other methods for manipulating the contents of a file. These methods are documented in the `filecontents.php` file.
 
-We can apply many test cases to the output. A fairly easy test case is to compare the student output against a the output of the instructor's solution using `TestCompareFiles`.
+We can apply many test cases to the output. A fairly easy test case is to compare the student output against the output of the instructor's solution using `TestCompareFiles`.
 
     // Compare student output against instructor's solution output
     $outFC1 = new FileContents("../../files/compare1.txt");
@@ -302,7 +302,7 @@ As with the program output, we may optionally apply test cases against the sourc
 
     $tfc = new FileContents($testFile);
 
-To make sure we are not confused by comments, we can strip the source code of all comments, like:
+To make sure our code is not confused by comments, we strip the source code of all comments, like:
 
     $tfc->stripComments();
 
@@ -311,7 +311,7 @@ After preparing the source code file, we can search for required code elements. 
     $tc = new TestMatch("/\bcin\b/", $tfc);
     $this->fail($tc, -5, "Missing cin statement", $testFile);
 
-Notice the fourth argument of `$testFile` in the last line above. The method `findClosestFile()` may return an empty string, which PHP will interpret as false in a boolean context. By adding the fourth argument, we are adding a test condition to prevent executing the `fail()` method when there is no source code file and adding a meaningless comment about missing code.
+Notice the fourth argument of `$testFile` in the last line above. The method `findClosestFile()` may return an empty string, which PHP will interpret as false in a Boolean context. By adding the fourth argument, we are adding a test condition to prevent executing the `fail()` method when there is no source code file and adding a meaningless comment about missing code.
 
 ## 6. Evaluate and score the combined test cases.
 
@@ -324,4 +324,4 @@ An evaluator also ends one section of the test and allows you to go on to test o
 
 We may finish a script by calling the `reportOverall()` method of `Grader` to provide a comment based on an overall percentage. This provides an "executive summary" for the student.
 
-See the complete test script in the file: script-hello.php.
+See the complete test script in the file: [script-hello.php](.../blob/master/test/script-hello.php).
