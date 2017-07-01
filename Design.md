@@ -20,14 +20,14 @@ Autograder is the fifth major version of a testing framework for automatically g
 
 ## Folder Structure
 
--ROOT_DIR: where the main modules are located
--ajax: php for ajax like canvasAPI, etc.
--css: CSS files
--js: javascript files
--doc: project documentation
--includes: additions to main modules by me
--libs: php includes not by me
--test: test files and subfolders
+- ROOT_DIR: where the main modules are located
+- ajax: php for ajax like canvasAPI, etc.
+- css: CSS files
+- js: javascript files
+- doc: project documentation
+- includes: additions to main modules by me
+- libs: php includes not by me
+- test: test files and subfolders
 
 ## General Grading Process
 
