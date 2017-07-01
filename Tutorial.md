@@ -2,6 +2,10 @@
 
 This page describes how to write a simple grading script.
 
+1. [Preparing for Grading](#preparing-for-grading)
+2. [Creating a Grading Script File](#creating-a-grading-script-file)
+3. [Coding Test Commands for Grading](#coding-test-commands-for-grading)
+
 ## Preparing for Grading
 
 1. Choose an assignment folder on a computer to store student work.
