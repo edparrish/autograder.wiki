@@ -2,6 +2,6 @@
 
 [Installation](https://github.com/edparrish/autograder/wiki/Installation "Installing the Autograder system")
 
-[Grading](https://github.com/edparrish/autograder/wiki/Tutorial "Tutorial on writing grading scripts")
+[Tutorial](https://github.com/edparrish/autograder/wiki/Tutorial "Tutorial on writing grading scripts")
 
 [Design](https://github.com/edparrish/autograder/wiki/Design "Design overview and notes")
