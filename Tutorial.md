@@ -30,11 +30,11 @@ This page describes how to write a simple grading script.
 
         TBD
 
-## Creating a Grading Script
+## Creating a Grading Script File
 
 1. Choose a folder to store grading scripts like: `scripts`.
 
-2. Start a file with a structure like the following:
+2. Start a PHP file and copy the following code into the file.
 
         <?php
         // Absolute path to grader superclass
@@ -49,42 +49,40 @@ This page describes how to write a simple grading script.
         class GradeRunner extends Grader {
             // Test commands to run for each student submission.
             function test() {
+                // Example code next 3 lines; remove if desired
                 $firstName = $this->getFirstName();
                 $lastName = $this->getLastName();
                 echo "\nRunning test() for student $firstName $lastName\n";
+                // Add test commands here
             }
         }
         $grader = new GradeRunner(TEST_DIR, $students);
         $grader->runTest();
         ?>
 
-2. Include the path the to grader.php file into the script like:
+3. Update the path the to `grader.php` file you installed in the installation.
 
-        include_once "/Courses/tools/autograde5/grader.php" ;
+        // Absolute path to grader superclass
+        include_once "/path/to/autograder/code/grader.php";
 
-3. Define a string constant for a test directory like:
+4. Define a string constant with the path to the test directory.
 
-        define("TEST_DIR", "/path/to");
+        // Absolute path to student submissions
+        define("TEST_DIR", "/Courses/tools/autograde5/testcpp");
 
-4. Create a grading class extending grader like:
+5. List the student folders to test or assign NULL for all folders.
 
-        class GradeRunner extends Grader {
+        $students = null; // for all students
+        //$students = array("parrished"); // list student folders to test
 
-        }
-
-5. Inside the grading class define a function named "test" (without the quotes) where the test commands are placed for testing each student submission.
-
-        class GradeRunner extends Grader {
-
-        }
-
+6. Place grading commands inside the `test()` function. We will look at how to code the grading commands in the following section.
 
 For a full example grading file see the example files in the test folder:
 
 - `script-hello.php`
 - `script-template.php`
 
-## Running Test Commands
+## Coding Test Commands for Grading
 
 This section describes how to create tests for a student submission.
 
