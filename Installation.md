@@ -6,11 +6,13 @@ This page describes how to install and set up Autograder.
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. This minimal configuration is useful in many cases.
 
-In addition, Autograder provides a control panel in the `manager.html` page that simplifies downloading and uploading assignment files for grading. The `manager.html` page needs a local web server that will run PHP scripts
+In addition, Autograder provides a control panel in the `manager.html` page that simplifies downloading and uploading assignment files from a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed as well.
 
-Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files.
+Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need MySQL installed too.
 
 To install the web server, PHP and MySQL, I suggest using [XAMPP](https://www.apachefriends.org/index.html). XAMPP is a free open-source package that makes installation of Apache, MySQL and PHP very easy. XAMPP is not a "production" level server, but you do not want to publicly serve the grading code anyway.
+
+Some computers, like the Apple Mac Pro, have Apache and PHP already installed. You may prefer to make use of these preinstalled components and fill in the missing pieces instead.
 
 ## Installing the Grading System
 
