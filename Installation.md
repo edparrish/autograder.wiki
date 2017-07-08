@@ -32,11 +32,12 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 4. Setup the manager.html page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
-        a. `$canvasDomain`
-        b. `$token`
+        a. $canvasDomain
+        b. $token
 
 5. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
-    [https://cabrillo.instructure.com/api/v1]
+
+    `https://cabrillo.instructure.com/api/v1`
 
 6. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
