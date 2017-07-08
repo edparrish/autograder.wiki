@@ -2,6 +2,11 @@
 
 This page describes how to install and set up Autograder.
 
+1. [Getting Started](#getting-started)
+2. [Installing the Grading System](#installing-the-grading-system)
+3. [Configuring the Database](#configuring-the-database)
+4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
+
 ## Getting Started
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. This minimal configuration is useful in many cases.
@@ -38,9 +43,9 @@ At this time, you can test the installation by running the `script-hello.php` fi
 
 Some test cases may use a database, such as `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then fill in the data in `dbconvars.php` located in the `includes` folder.
 
-## Configuring the Autograde Manager Web Page
+## Configuring the Autograde Manager
 
-1. Setup the manager.html page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
+1. Setup the `manager.html` page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
         a. $canvasDomain
         b. $token
