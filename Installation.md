@@ -32,8 +32,8 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 4. Setup the manager.html page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
-        a. <code>$canvasDomain</code>
-        b. <code>$token</code>
+        a. `$canvasDomain`
+        b. `$token`
 
 5. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
     [https://cabrillo.instructure.com/api/v1]
