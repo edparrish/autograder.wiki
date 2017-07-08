@@ -36,7 +36,7 @@ At this time, you can test the installation by running the `script-hello.php` fi
 
 ## Configuring the Database
 
-Some test cases may use a database, like `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then fill in the data in `dbconvars.php` located in the `includes` folder.
+Some test cases may use a database, such as `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then fill in the data in `dbconvars.php` located in the `includes` folder.
 
 ## Configuring the Autograde Manager Web Page
 
@@ -51,4 +51,4 @@ Some test cases may use a database, like `TestCodeLab` and `TestCompareSQL`. To 
 
 3. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
-Test the Autograde Manager web page by opening the `manager.html` page from localhost.
+Test the **Autograde Manager** web page by opening the `manager.html` page from localhost.
