@@ -35,13 +35,18 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
     - Or click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
 
-At this time, you can test the installation by running the `script-hello.php` file in the `test` directory.
+Test the installation by running the `script-hello.php` file in the `test` directory.
 
 `php script-hello.php`
 
 ## Configuring the Database
 
 Some test cases may use a database, such as `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then fill in the data in `dbconvars.php` located in the `includes` folder.
+
+Test the installation by running the `testsystem.php` file in the `test` directory.
+
+`php testsystem.php`
+
 
 ## Configuring the Autograde Manager
 
