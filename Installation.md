@@ -28,17 +28,27 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
         `get clone https://github.com/edparrish/autograder.git`
 
-    - Or, click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
+    - Or click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
 
-4. Setup the manager.html page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
+At this time, you can test the installation by running the `script-hello.php` file in the `test` directory.
+
+`php script-hello.php`
+
+## Configuring the Database
+
+Some test cases may use a database, like `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then fill in the data in `dbconvars.php` located in the `includes` folder.
+
+## Configuring the Autograde Manager Web Page
+
+1. Setup the manager.html page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
         a. $canvasDomain
         b. $token
 
-5. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
+2. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
 
     `https://cabrillo.instructure.com/api/v1`
 
-6. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
+3. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
-7. Some test cases may use a database, like `TestCodeLab` and `TestCompareSQL`. To set up the database, fill in the data in `dbconvars.php` located in the `includes` folder. You need to set up a database account for access by the script.
+Test the Autograde Manager web page by opening the `manager.html` page from localhost.
