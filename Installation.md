@@ -37,7 +37,7 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 Test the installation by running the `script-hello.php` file in the `test` directory.
 
-`php script-hello.php`
+    php script-hello.php
 
 ## Configuring the Database
 
@@ -45,7 +45,7 @@ Some test cases may use a database, such as `TestCodeLab` and `TestCompareSQL`. 
 
 Test the installation by running the `testsystem.php` file in the `test` directory.
 
-`php testsystem.php`
+    php testsystem.php
 
 
 ## Configuring the Autograde Manager
