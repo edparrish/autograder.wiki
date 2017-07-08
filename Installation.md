@@ -6,9 +6,9 @@ This page describes how to install and set up Autograder.
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. This minimal configuration is useful in many cases.
 
-In addition, Autograder provides a control panel in the `manager.html` file that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed as well.
+In addition, Autograder provides a control panel in the `manager.html` file that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed too.
 
-Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need MySQL installed too.
+Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need MySQL installed as well.
 
 To install the web server, PHP and MySQL, I suggest using [XAMPP](https://www.apachefriends.org/index.html). XAMPP is a free open-source package that makes installation of Apache, MySQL and PHP very easy. XAMPP is not a "production" level server, but you do not want to publicly serve the grading code anyway.
 
@@ -24,8 +24,9 @@ Some computers, like the Apple Mac Pro, have Apache and PHP already installed. Y
 
 3. Click the **Clone or download** button and decide on your installation method:
 
-    - Open a Terminal window and checkout using:
-    `get clone https://github.com/edparrish/autograder.git`
+    - Open a Terminal window and checkout with git using:
+
+        `get clone https://github.com/edparrish/autograder.git`
 
     - Click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
 
