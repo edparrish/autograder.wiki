@@ -22,18 +22,18 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 2. Go to the site <https://github.com/edparrish/autograder>.
 
-3. Click the **Clone or download** button and decide on your installation method:
+3. Click the **Clone or download** button and decide on one of the following installation methods:
 
     - Open a Terminal window and checkout with git using:
 
         `get clone https://github.com/edparrish/autograder.git`
 
-    - Click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
+    - Or, click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
 
 4. Setup the manager.html page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
-        a. `$canvasDomain`
-        b. `$token`
+        a. <code>$canvasDomain</code>
+        b. <code>$token</code>
 
 5. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
     [https://cabrillo.instructure.com/api/v1]
