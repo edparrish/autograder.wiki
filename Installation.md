@@ -49,7 +49,7 @@ Test the installation by running the `testsystem.php` file in the `test` directo
 
 ## Configuring the Autograde Manager
 
-Autograder provides a control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas.
+Autograder provides a control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to the Canvas LMS.
 
 1. Setup the `manager.html` page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
@@ -62,4 +62,4 @@ Autograder provides a control panel in `manager.html` that simplifies downloadin
 
 3. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
-Test the **Autograde Manager** web page by opening the `manager.html` page from localhost.
+Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select the course in the drop-down box and view the assignments.
