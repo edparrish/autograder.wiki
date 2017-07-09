@@ -47,8 +47,9 @@ Test the installation by running the `testsystem.php` file in the `test` directo
 
     php testsystem.php
 
-
 ## Configuring the Autograde Manager
+
+Autograder provides a control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas.
 
 1. Setup the `manager.html` page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
