@@ -7,8 +7,6 @@ This page describes how to install and set up Autograder.
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
 
-<a href="http://example.com/" target="_blank">Hello, world!</a>
-
 ## Getting Started
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. This minimal configuration is useful in many cases.
@@ -17,7 +15,7 @@ In addition, Autograder provides a control panel in the `manager.html` file that
 
 Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need MySQL installed as well.
 
-To install the web server, PHP and MySQL, I suggest using [XAMPP](https://www.apachefriends.org/index.html). XAMPP is a free open-source package that makes installation of Apache, MySQL and PHP very easy. XAMPP is not a "production" level server, but you do not want to publicly serve the grading code anyway.
+To install the web server, PHP and MySQL, I suggest using <a href="https://www.apachefriends.org/index.html" target="_blank">XAMPP</a> [XAMPP](https://www.apachefriends.org/index.html). XAMPP is a free open-source package that makes installation of Apache, MySQL and PHP very easy. XAMPP is not a "production" level server, but you do not want to publicly serve the grading code anyway.
 
 Some computers, like the Apple MacBook Pro, have Apache and PHP already installed. You may prefer to make use of these preinstalled components and fill in the missing pieces instead. Another option for the Mac is to use [MAMP](https://www.mamp.info/en/)
 
