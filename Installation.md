@@ -7,6 +7,8 @@ This page describes how to install and set up Autograder.
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
 
+<a href="http://example.com/" target="_blank">Hello, world!</a>
+
 ## Getting Started
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. This minimal configuration is useful in many cases.
