@@ -3,7 +3,7 @@
 This page describes how to install and set up Autograder.
 
 1. [Getting Started](#getting-started)
-2. [Installing the Grading System](#installing-the-grading-system)
+2. [Installing the Grading System](#installing-the-core-autograder-system)
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
 
@@ -11,15 +11,15 @@ This page describes how to install and set up Autograder.
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. Naturally, you will need to install compilers or interpreters for any programs you plan to grade in addition to PHP. This minimal configuration is enough in many cases.
 
-In addition, Autograder provides a control panel in the `manager.html` file that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed too.
-
 Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need MySQL installed as well.
+
+In addition, Autograder provides a control panel in the `manager.html` file that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed too.
 
 To install the web server, PHP and MySQL, I suggest using <a href="https://www.apachefriends.org/index.html" target="_blank">XAMPP</a>. XAMPP is a free open-source package that makes installation of Apache, MySQL and PHP very easy. XAMPP is not a "production" level server, but you do not want to publicly serve the grading code anyway.
 
 Some computers, like the Apple MacBook Pro, have Apache and PHP already installed. You may prefer to make use of these preinstalled components and fill in the missing pieces instead. Another option for the Mac is to use [MAMP](https://www.mamp.info/en/)
 
-## Installing the Grading System
+## Installing the Core Autograder System
 
 1. Create or locate a folder that is accessible by the web server for the grading system code files.
 
