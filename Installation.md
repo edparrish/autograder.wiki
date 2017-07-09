@@ -11,7 +11,7 @@ This page describes how to install and set up Autograder.
 
 The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. Naturally, you will need to install compilers or interpreters for any programs you plan to grade in addition to PHP. This minimal configuration is enough in many cases.
 
-Some test cases make use of a MySQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need MySQL installed as well.
+Some test cases make use of a SQL database such as testing SQL statements and parsing CSV files. To enable these test cases, you need to install a database such as MySQL installed.
 
 In addition, Autograder provides a control panel in the `manager.html` file that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed too.
 
@@ -38,6 +38,10 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 Test the installation by running the `script-hello.php` file in the `test` directory.
 
     php script-hello.php
+
+If you are grading C++, test your installation by running the `testcpp.php` file as well. The script will compile and test the output or a C++ file.
+
+    php testcpp.php
 
 ## Configuring the Database
 
