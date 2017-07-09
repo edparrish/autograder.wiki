@@ -3,7 +3,7 @@
 This page describes how to install and set up Autograder.
 
 1. [Getting Started](#getting-started)
-2. [Installing the Grading System](#installing-the-core-autograder-system)
+2. [Installing the Core Autograder System](#installing-the-core-autograder-system)
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
 
