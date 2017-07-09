@@ -9,7 +9,7 @@ This page describes how to install and set up Autograder.
 
 ## Getting Started
 
-The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. This minimal configuration is useful in many cases.
+The Autograder system uses PHP scripts for grading. Thus you will need PHP installed at a minimum. Naturally, you will need to install compilers or interpreters for any programs you plan to grade in addition to PHP. This minimal configuration is enough in many cases.
 
 In addition, Autograder provides a control panel in the `manager.html` file that simplifies downloading assignment files from and uploading feedback to a Learning Management System (LMS) such as Canvas. The `manager.html` page needs a local web server that will run PHP scripts, so a web server should be installed too.
 
