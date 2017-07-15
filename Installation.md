@@ -39,31 +39,53 @@ Test the installation by running the `script-hello.php` file in the `test` direc
 
     php script-hello.php
 
-If you are grading C++, test your installation by running the `testcpp.php` file as well. The script will compile and test the output or a C++ file.
+If you are grading C++ assignments, test your installation by running the `testcpp.php` file as well. The script will compile and test the output of a C++ file.
 
     php testcpp.php
 
 ## Configuring the Database
 
-Some test cases may use a database, such as `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then fill in the data in `dbconvars.php` located in the `includes` folder.
+Some test cases may use a database, such as `TestCodeLab` and `TestCompareSQL`. To set up the database, you need to set up a database account and database for access by the script. Then in the `includes` folder, rename `dbconvars-template.php` to `dbconvars.php` and fill in the data.
 
-Test the installation by running the `testsystem.php` file in the `test` directory.
+Test the installation by running the `testdb.php` file in the `test` directory.
 
-    php testsystem.php
+    php testdb.php
 
 ## Configuring the Autograde Manager
 
-Autograder provides a control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to the Canvas LMS.
+Autograder provides an optional control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to the Canvas LMS.
 
-1. Setup the `manager.html` page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
+The manager app has the following directory structure:
+
+    manger.html
+      |- ajax
+      |- css
+      |- js
+
+1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
+
+    - Copying the `manager.html` and its associated subdirectories like:
+
+        cd to webserver main directory
+        mkdir autograder
+        cd autograder
+        cp path/to/autograder/manager .
+        cp -r path/to/autograder/ajax
+
+    - Using a Terminal window, set a symbolic link from the web server directory to the autograder installation.
+
+        While this is potentially the easiest method, choosing it can complicate pulling updates from github.
+
+
+2. Setup the `manager.html` page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
 
         a. $canvasDomain
         b. $token
 
-2. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
+3. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
 
     `https://cabrillo.instructure.com/api/v1`
 
-3. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
+4. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
 Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select the course in the drop-down box and view the assignments.
