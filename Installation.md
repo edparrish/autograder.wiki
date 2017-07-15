@@ -64,7 +64,7 @@ The manager application has the following directory structure:
 
 1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
-    - Copying the `manager.html` and its associated subdirectories from autograder to the web server main directory.
+    - Copying the `manager.html` file and its associated subdirectories with their files from autograder to the web server main directory.
 
     - Set a symbolic link from the web server directory to the autograder installation.
 
