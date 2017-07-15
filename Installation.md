@@ -58,19 +58,19 @@ Autograder provides an optional control panel in `manager.html` that simplifies 
 The manager app has the following directory structure:
 
     manger.html
-      &#9655; ajax folder and file(s)
-      &#9655; css folder and file(s)
-      &#9655; js folder and file(s)
+      |- ajax folder and file(s)
+      |- css folder and file(s)
+      |- js folder and file(s)
 
 1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
     - Copying the `manager.html` and its associated subdirectories like:
 
-        cd to webserver main directory
-        mkdir autograder
-        cd autograder
-        cp path/to/autograder/manager .
-        cp -r path/to/autograder/ajax
+          cd to webserver main directory
+          mkdir autograder
+          cd autograder
+          cp path/to/autograder/manager .
+          cp -r path/to/autograder/ajax
 
     - Using a Terminal window, set a symbolic link from the web server directory to the autograder installation.
 
