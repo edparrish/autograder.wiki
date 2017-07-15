@@ -66,7 +66,7 @@ The manager application has the following directory structure:
 
     - Copying the `manager.html` and its associated subdirectories from autograder to the web server main directory.
 
-    - Using a Terminal window, set a symbolic link from the web server directory to the autograder installation.
+    - Set a symbolic link from the web server directory to the autograder installation.
 
     - Changing the apache configuration files to include a path to the autograder files.
 
