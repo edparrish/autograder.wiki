@@ -55,7 +55,7 @@ Test the installation by running the `testdb.php` file in the `test` directory.
 
 Autograder provides an optional control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to the Canvas LMS.
 
-The manager app has the following directory structure:
+The manager application has the following directory structure:
 
     manger.html
       |- ajax folder and file(s)
@@ -85,3 +85,5 @@ The manager app has the following directory structure:
 5. To display the correct date and time, update the TIMEZONE setting. For supported timezones see: <http://php.net/manual/en/timezones.php>
 
 Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select a course in the drop-down box and view the assignments.
+
+Make sure to save a copy of the configuration settings in case of problems.
