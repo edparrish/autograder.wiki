@@ -58,9 +58,9 @@ Autograder provides an optional control panel in `manager.html` that simplifies 
 The manager app has the following directory structure:
 
     manger.html
-      |- ajax
-      |- css
-      |- js
+      &#9655; ajax folder and file(s)
+      &#9655; css folder and file(s)
+      &#9655; js folder and file(s)
 
 1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
