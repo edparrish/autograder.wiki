@@ -64,23 +64,17 @@ The manager app has the following directory structure:
 
 1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
-    - Copying the `manager.html` and its associated subdirectories like:
-
-          cd to webserver main directory
-          mkdir autograder
-          cd autograder
-          cp path/to/autograder/manager .
-          cp -r path/to/autograder/ajax
+    - Copying the `manager.html` and its associated subdirectories from autograder to the web server main directory.
 
     - Using a Terminal window, set a symbolic link from the web server directory to the autograder installation.
 
-        While this is potentially the easiest method, choosing it can complicate pulling updates from github.
+    - Changing the apache configuration files to include a path to the autograder files.
 
-
-2. Setup the `manager.html` page by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following as described below.
+2. Configure the manager by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following information as described below.
 
         a. $canvasDomain
         b. $token
+        c. TIMEZONE
 
 3. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
 
@@ -88,4 +82,6 @@ The manager app has the following directory structure:
 
 4. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
-Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select the course in the drop-down box and view the assignments.
+5. To display the correct date and time, update the TIMEZONE setting. For supported timezones see: <http://php.net/manual/en/timezones.php>
+
+Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select a course in the drop-down box and view the assignments.
