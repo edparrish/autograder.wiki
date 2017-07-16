@@ -21,23 +21,21 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 ## Installing the Core Autograder System
 
-1. Create or locate a folder that is accessible by the web server for the grading system code files.
+1. Create or locate a folder for the grading system code files.
 
-    If you do not want to make use of the management page or robograding options, then the grading code may be placed anywhere.
+2. Download the code files from <https://github.com/edparrish/autograder>.
 
-2. Go to the site <https://github.com/edparrish/autograder>.
+    - If you have a desktop version of git installed, click the **Clone or download** button and select **Open in Desktop**.
 
-3. Click the **Clone or download** button and decide on one of the following installation methods:
-
-    - Open a Terminal window and checkout with git using:
+    - If you have git installed at the command line, open a Terminal window and checkout with git using:
 
         `get clone https://github.com/edparrish/autograder.git`
 
-    - Or click the **Download ZIP** link, save the zip file to the desired code folder and unzip (Extract All) the downloaded zip file.
+    - Otherwise, click the **Clone or download** button, select the **Download ZIP** link, save the zip file to the desired code folder, and unzip (Extract All) the downloaded zip file.
 
-Test the installation by running the `script-hello.php` file in the `test` directory.
+3. Test the installation by running the `script-hello.php` file in the `test` directory.
 
-    php script-hello.php
+    php testinstall.php
 
 If you are grading C++ assignments, test your installation by running the `testcpp.php` file as well. The script will compile and test the output of a C++ file.
 
