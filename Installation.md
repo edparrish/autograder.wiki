@@ -33,7 +33,7 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
     - Otherwise, click the **Clone or download** button, select the **Download ZIP** link, save the zip file to the desired code folder, and unzip (Extract All) the downloaded zip file.
 
-3. Test the installation by running the `testinstall.php` file in the `test` directory.
+3. Test the installation by running the `testinstall.php` file located in the `test` directory.
 
     php testinstall.php
 
