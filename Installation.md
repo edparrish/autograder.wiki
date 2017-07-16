@@ -37,9 +37,9 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
         php testinstall.php
 
-If you are grading C++ assignments, test your installation by running the `testcpp.php` file as well. The script will compile and test the output of a C++ file.
+    If you are grading C++ assignments, test your installation by running the `testcpp.php` file as well. The script will compile and test the output of a C++ file.
 
-    php testcpp.php
+        php testcpp.php
 
 ## Configuring the Database
 
