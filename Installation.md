@@ -35,7 +35,7 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 3. Test the installation by running the `testinstall.php` file located in the `test` directory.
 
-    php testinstall.php
+        php testinstall.php
 
 If you are grading C++ assignments, test your installation by running the `testcpp.php` file as well. The script will compile and test the output of a C++ file.
 
