@@ -64,11 +64,11 @@ The manager application has the following directory structure:
 
 1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
-    - Copying the `manager.html` file and its associated subdirectories with their files from autograder to the web server main directory.
+    - Copy the `manager.html` file and its associated subdirectories with their files, from autograder to the web server main directory.
 
-    - Set a symbolic link from the web server directory to the autograder installation.
+    - Set a symbolic link from the web server directory to the autograder installation directory.
 
-    - Changing the apache configuration files to include a path to the autograder files.
+    - Change the apache configuration files to include a path to the autograder directory.
 
 2. Configure the manager by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following information as described below.
 
@@ -87,3 +87,4 @@ The manager application has the following directory structure:
 Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select a course in the drop-down box and view the assignments.
 
 Make sure to save a copy of the configuration settings in case of problems.
+
