@@ -21,7 +21,7 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 ## Installing the Core Autograder System
 
-1. Create or locate a folder for the grading system code files.
+1. Create or find a folder for the grading system code files.
 
 2. Download the code files from <https://github.com/edparrish/autograder>.
 
@@ -29,11 +29,11 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
     - If you have git installed at the command line, open a Terminal window and checkout with git using:
 
-        `get clone https://github.com/edparrish/autograder.git`
+        `git clone https://github.com/edparrish/autograder.git`
 
     - Otherwise, click the **Clone or download** button, select the **Download ZIP** link, save the zip file to the desired code folder, and unzip (Extract All) the downloaded zip file.
 
-3. Test the installation by running the `testinstall.php` file located in the `test` directory.
+3. Test the installation by running the `testinstall.php` file in the `test` directory.
 
         php testinstall.php
 
@@ -62,11 +62,11 @@ The manager application has the following directory structure:
 
 1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
-    - Copy the `manager.html` file and its associated subdirectories with their files, from autograder to the web server main directory.
+    - Copy the `manager.html` file and its associated subdirectories with their files, from the Autograder directory to the web server main directory.
 
-    - Set a symbolic link from the web server directory to the autograder installation directory.
+    - Set a symbolic link from the web server directory to the Autograder directory.
 
-    - Change the apache configuration files to include a path to the autograder directory.
+    - Change the apache configuration files to include a path to the Autograder directory.
 
 2. Configure the manager by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following information as described below.
 
