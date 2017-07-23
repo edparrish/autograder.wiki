@@ -25,8 +25,8 @@ This page describes how to write a simple grading script.
     On Windows, make a batch file with a name like `prep01.bat` and put the following in the file:
 
         @echo off
-        php -f \Courses\tools\autograde5\foldermaker.php /Courses/cs11/homework/A01
-        php -f \Courses\tools\autograde5\preparer.php /Courses/cs11/homework/A01
+        php \path\to\autograder\foldermaker.php /path/to/homework/folders
+        php \path\to\autograder\preparer.php /path/to/homework/folders
         pause
         echo on
 
@@ -42,12 +42,12 @@ This page describes how to write a simple grading script.
 
         <?php
         // Absolute path to grader superclass
-        include_once "/path/to/autograder/code/grader.php";
+        include_once "/path/to/autograder/grader.php";
         // Absolute path to student submissions
-        define("TEST_DIR", "/Courses/tools/autograde5/testcpp");
+        define("TEST_DIR", "/path/to/student/folders");
         // Other string constants defined here
 
-        $students = null; // for all students
+        $students = NULL; // NULL for all students
         //$students = array("parrished"); // list student folders to test
 
         class GradeRunner extends Grader {
@@ -67,16 +67,16 @@ This page describes how to write a simple grading script.
 3. Update the path the to `grader.php` file you installed in the installation.
 
         // Absolute path to grader superclass
-        include_once "/path/to/autograder/code/grader.php";
+        include_once "/path/to/autograder/grader.php";
 
 4. Define a string constant with the path to the test directory.
 
         // Absolute path to student submissions
-        define("TEST_DIR", "/Courses/tools/autograde5/testcpp");
+        define("TEST_DIR", "/path/to/student/folders");
 
 5. List the student folders to test or assign NULL for all folders.
 
-        $students = null; // for all students
+        $students = NULL; // NULL for all students
         //$students = array("parrished"); // list student folders to test
 
 6. Place grading commands inside the `test()` function. We will look at how to code the grading commands in the following section.
@@ -188,20 +188,20 @@ To allow for even more vague file naming, one may use the `FileFinder` class to 
 
 Compiling is a two step process.
 
-1. First create a TestCompileCPP object for the file to compile like:
+1. First create a `TestCompileCPP` or `TestCompileJava` object for the file to compile like:
 
         $tc = new TestCompileCPP($testFile);
 
     The `TestCompileCPP` is a `TestCase` subclass that knows how to compile C++ files. A similar `TestCompileJava` exists for Java code files. The `TestCase` subclasses are the various testing modules available to the autograde system.
 
-2. The second step is to execute the `TestCompileCPP` object and record test results using one of the `Grader` functions like:
+2. The second step is to execute the `TestCompileCPP` object and record test results using **one** of the `Grader` functions like:
 
         $compiles = $this->run($tc);
         $pts = 5;
         $compiles = $this->pass($tc, $pts, "Compiled $testFile");
         $compiles = $this->fail($tc, -$pts, "Did not compile: $testFile");
 
-    The variable `$pts` in the above represent the number of points to add if the test case passes or fails. Use a negative value to subtract points as shown.
+    The variable `$pts` in the above is the number of points to add if the test case passes or fails. Use a negative value to subtract points as shown.
 
     We may nest test cases in the function calls to both create and execute a test case like:
 
