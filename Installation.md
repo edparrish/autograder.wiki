@@ -21,13 +21,15 @@ Some computers, like the Apple MacBook Pro, have Apache and PHP already installe
 
 ## Installing the Core Autograder System
 
-1. Create or find a folder for the grading system code files.
+1. Find or create a folder for the grading system code files.
+
+    The code files will all be placed in a directory named `autograder`.
 
 2. Download the code files from <https://github.com/edparrish/autograder>.
 
     - If you have a desktop version of git installed, click the **Clone or download** button and select **Open in Desktop**.
 
-    - If you have git installed at the command line, open a Terminal window and checkout with git using:
+    - Or if you have git installed at the command line, open a Terminal window and checkout (clone) with git using:
 
         `git clone https://github.com/edparrish/autograder.git`
 
@@ -85,4 +87,25 @@ The manager application has the following directory structure:
 Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select a course in the drop-down box and view the assignments.
 
 Make sure to save a copy of the configuration settings in case of problems.
+
+If you use git to install and update, useful files to exclude in the file
+
+    # ignore Java class files
+    *.class
+
+    # ignore binary/compiled files
+    *.[oa]
+    *.exe
+
+    # ignore temporary and generated files
+    *~
+    *- Copy.*
+    *.log
+    *.bat
+    *.html
+
+    # ignore configuration files
+    dbconvars.php
+
+Add this list to the `exclude` file in the folder `.git/info/`
 
