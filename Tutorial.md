@@ -83,7 +83,7 @@ This page describes how to write a simple grading script.
 
 For a full example grading file see the example files in the test folder:
 
-- [script-hello.php](../blob/master/test/script-hello.php) : a simple example
+- [script-hello.php](../blob/master/test/script-hello.php) : a simple example script
 - [script-template.php](../blob/master/test/script-template.php) : a starter template
 
 ## Coding Test Commands for Grading
@@ -142,7 +142,7 @@ We use these functions when developing the scripts to test a student's work. In 
 
 1. [Find the file to grade.](#1-find-the-file-to-grade)
 2. [Compile source code (for compiled languages).](#2-compile-source-code)
-3. [Run the compiled program with defined input and save the output.](#3-run-the-compiled-program-with-defined-input-and-save-the-output)
+3. [Run the code with defined input and save the output.](#3-run-the-code-with-defined-input-and-save-the-output)
 4. [Check the output and comment on problems.](#4-check-the-output-and-comment-on-problems)
 5. [Check the source code file for required elements.](#5-check-the-source-code-file-for-any-required-elements)
 6. [Evaluate and score the combined test results.](#6-evaluate-and-score-the-combined-test-cases)
@@ -214,7 +214,7 @@ Compiling is a two step process.
 
     The function `deleteGlobRec()` is documented in the `util.php` file.
 
-## 3. Run the compiled program with defined input and save the output.
+## 3. Run the code with defined input and save the output.
 
 We now run the compiled file with defined input and save the output. The `Grader` class has a function to run and log commands.
 
