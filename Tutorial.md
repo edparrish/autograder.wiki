@@ -83,8 +83,8 @@ This page describes how to write a simple grading script.
 
 For a full example grading file see the example files in the test folder:
 
-- `script-hello.php`
-- `script-template.php`
+- [script-hello.php](../blob/master/test/script-hello.php)
+- [script-template.php](../blob/master/test/script-template.php)
 
 ## Coding Test Commands for Grading
 
