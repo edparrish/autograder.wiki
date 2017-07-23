@@ -6,6 +6,7 @@ This page describes how to install and set up Autograder.
 2. [Installing the Core Autograder System](#installing-the-core-autograder-system)
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
+5. [Configuring Git](#configuring-git)
 
 ## Getting Started
 
@@ -88,16 +89,16 @@ Test the **Autograde Manager** web page by opening the `manager.html` page from 
 
 Make sure to save a copy of the configuration settings in case of problems.
 
-If you use git to install and update, useful files to exclude in the file
+## Configuring Git
 
-    # ignore Java class files
+If you use `git` to install and update Autograder, useful files to exclude from updating are:
+
+    # ignore binary and compiled files
     *.class
-
-    # ignore binary/compiled files
-    *.[oa]
     *.exe
+    *.[oa]
 
-    # ignore temporary and generated files
+    # ignore generated and temporary files
     *~
     *- Copy.*
     *.log
@@ -107,5 +108,5 @@ If you use git to install and update, useful files to exclude in the file
     # ignore configuration files
     dbconvars.php
 
-Add this list to the `exclude` file in the folder `.git/info/`
+Add this list to the `exclude` file in the folder `.git/info/`.
 
