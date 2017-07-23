@@ -6,7 +6,7 @@ This page describes how to install and set up Autograder.
 2. [Installing the Core Autograder System](#installing-the-core-autograder-system)
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
-5. [Configuring Git](#configuring-git)
+5. [Configuring Git Updates](#configuring-git-updates)
 
 ## Getting Started
 
@@ -89,7 +89,7 @@ Test the **Autograde Manager** web page by opening the `manager.html` page from 
 
 Make sure to save a copy of the configuration settings in case of problems.
 
-## Configuring Git
+## Configuring Git Updates
 
 If you use `git` to install and update Autograder, useful files to exclude from updating are:
 
@@ -108,5 +108,5 @@ If you use `git` to install and update Autograder, useful files to exclude from 
     # ignore configuration files
     dbconvars.php
 
-Add this list to the `exclude` file in the folder `.git/info/`.
+Add this list to the `exclude` file in the folder `.git/info/` of Autograder.
 
