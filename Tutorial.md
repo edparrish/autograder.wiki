@@ -331,26 +331,26 @@ See the complete test script in the file: [script-hello.php](../blob/master/test
 
 We can easily convert a grading script for fully automated (robo) grading. The steps are:
 
-    - download student submissions from Canvas
-    - run the grading script
-    - upload the grade and feedback to Canvas
+- download student submissions from Canvas
+- run the grading script
+- upload the grade and feedback to Canvas
 
 The second step is the same as other grading scripts. All we need to do is add a few commands for the first and last parts.
 
-##1. Add two new includes for the setup scripts:
+## 1. Add two new includes for the setup scripts:
 
     require_once '/Path/To/autograder/includes/foldermaker.php';
     require_once '/Path/To/autograder/includes/fileremover.php';
 
-##2. Identify the course and assignment to download from Canvas.
+## 2. Identify the course and assignment to download from Canvas.
 
 We can get the course ID and assignment ID from the manager application (manager.html). Once we know the numbers we add them to the top of the script, usually after the `TEST_DIR`, like:
 
     define('TEST_DIR', '/path/to/student/files');
-    define('CID', '1234');  // Couse ID read from Autograde Manager
-    define('AID', '56789'); // Assignment ID read from Autograde Manager
+    define('CID', '1234');  // Couse ID from Autograde Manager
+    define('AID', '56789'); // Assignment ID from Autograde Manager
 
-##3. Download and Prepare Student Files
+## 3. Download and Prepare Student Files
 
 Update the grading script to download ungraded student submissions from Canvas to a grading folder and run the setup commands. For this we override the `startTest()` function like:
 
@@ -358,15 +358,15 @@ Update the grading script to download ungraded student submissions from Canvas t
     function startTest() {
         echo "Deleting all prior folders in ".TEST_DIR.".\n";
         deleteAllFolders(TEST_DIR);
-        downloadAssignments(CID, AID, TEST_DIR, false); // false=ungraded only
+        downloadAssignments(CID, AID, TEST_DIR, false); // false = ungraded only
         makeFolders(TEST_DIR);
         removeFiles(TEST_DIR, array("compile.log", "*.[eE][xX][eE]", "*.o"));
         parent::startTest(); // create list of files to grade
     }
 
-##4. Upload the Grading Results
+## 4. Upload the Grading Results
 
-After grading is completed, upload the grade and feedback to canvas by overriding the finishTest() function like:
+After grading is completed, upload the grade and feedback to canvas by overriding the `finishTest()` function like:
 
     // Tear down test environment after all tests
     function finishTest() {
@@ -375,7 +375,7 @@ After grading is completed, upload the grade and feedback to canvas by overridin
         parent::finishTest();
     }
 
-##5. Execute the Script Repeatedly
+## 5. Execute the Script Repeatedly
 
 Schedule the script to repeat every X minutes using cron (Linux, Mac), launchd (Mac) or Task Scheduler (Windows).
 
@@ -383,7 +383,7 @@ For example, use crontab to setup a cron job:
 
     crontab -e
 
-The comments at the top of the file explain how it works. For example, to run the `testauto.php` script every five minutes add this line:
+The comments at the top of the file explain how it works. For example, to run the `testauto.php` script every five minutes add a schedule line like this:
 
 `*/5 * * * * /usr/bin/php /home/username/autograder/test/testauto.php >> /home/username/autograder/test/autofiles/testauto.log 2>&1`
 
