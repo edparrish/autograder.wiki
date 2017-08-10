@@ -98,7 +98,7 @@ Make sure to save a copy of the configuration settings in case of problems.
 
 The idea behind fully automatic (robo) grading is to allow student to test their work multiple times before it is due. Allowing students to test their solutions before the final submission enables them to correct errors and better understand requirements. Iteration is part of programming or any discipline that requires refinement of a work product.
 
-To download from or upload to Canvas or another LMS, we must first enable or install php curl as described in [Configuring Fully Automated Grading](#configuring-fully-automated-grading). No other configuration is required.
+To download from or upload to Canvas or another LMS, we must first enable or install php curl as described in [Configuring the Autograde Manager](#configuring-the-autograde-manager). No other configuration is required.
 
 We can test that robo grading works correctly with the `testauto.php` file. Follow the instructions in the file.
 
