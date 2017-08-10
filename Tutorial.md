@@ -337,12 +337,14 @@ We can easily convert a grading script for fully automated (robo) grading. The s
 
 The second step is the same as other grading scripts. All we need to do is add a few commands for the first and last parts.
 
-### 1. Add two new includes for the setup scripts:
+### 1. Add Script Includes
+
+Add two new includes for the setup scripts:
 
     require_once '/Path/To/autograder/includes/foldermaker.php';
     require_once '/Path/To/autograder/includes/fileremover.php';
 
-### 2. Identify the course and assignment to download from Canvas.
+### 2. Identify the Course and Assignment ID
 
 We can get the course ID and assignment ID from the manager application (manager.html). Once we know the numbers we add them to the top of the script, usually after the `TEST_DIR`, like:
 
