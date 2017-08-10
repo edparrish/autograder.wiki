@@ -5,6 +5,7 @@ This page describes how to write a simple grading script.
 1. [Preparing for Grading](#preparing-for-grading)
 2. [Creating a Grading Script File](#creating-a-grading-script-file)
 3. [Coding Test Commands for Grading](#coding-test-commands-for-grading)
+4. [Scripting for Robo Grading](#scripting-for-robo-grading)
 
 ## Preparing for Grading
 
@@ -14,15 +15,15 @@ This page describes how to write a simple grading script.
 
 3. Run the `foldermaker.php` script. This script makes folders for each student and places their files into those folders. For example:
 
-        foldermaker.php path/to/test/directory path/to/student/files
+        foldermaker.php /path/to/test/directory /path/to/student/files
 
 4. Run the preparer.php script. This script prepares each student submission for grading. For example:
 
-        preparer.php path/to/test/directory path/to/student/files
+        preparer.php /path/to/test/directory /path/to/student/files
 
 5. You may optionally create a batch file or shell script to automate the preparation process.
 
-    On Windows, make a batch file with a name like `prep01.bat` and put the following in the file:
+    On Windows, make a batch file with a name like `prep.bat` and put the following in the file:
 
         @echo off
         php \path\to\autograder\foldermaker.php /path/to/homework/folders
@@ -325,3 +326,71 @@ An evaluator also ends one section of the test and allows you to go on to test o
 We may finish a script by calling the `reportOverall()` method of `Grader` to provide a comment based on an overall percentage. This provides an "executive summary" for the student.
 
 See the complete test script in the file: [script-hello.php](../blob/master/test/script-hello.php).
+
+# Scripting for Robo Grading
+
+We can easily convert a grading script for fully automated (robo) grading. The steps are:
+
+    - download student submissions from Canvas
+    - run the grading script
+    - upload the grade and feedback to Canvas
+
+The second step is the same as other grading scripts. All we need to do is add a few commands for the first and last parts.
+
+##1. Add two new includes for the setup scripts:
+
+    require_once '/Path/To/autograder/includes/foldermaker.php';
+    require_once '/Path/To/autograder/includes/fileremover.php';
+
+##2. Identify the course and assignment to download from Canvas.
+
+We can get the course ID and assignment ID from the manager application (manager.html). Once we know the numbers we add them to the top of the script, usually after the `TEST_DIR`, like:
+
+    define('TEST_DIR', '/path/to/student/files');
+    define('CID', '1234');  // Couse ID read from Autograde Manager
+    define('AID', '56789'); // Assignment ID read from Autograde Manager
+
+##3. Download and Prepare Student Files
+
+Update the grading script to download ungraded student submissions from Canvas to a grading folder and run the setup commands. For this we override the `startTest()` function like:
+
+    // Setup test environment to run before any grading.
+    function startTest() {
+        echo "Deleting all prior folders in ".TEST_DIR.".\n";
+        deleteAllFolders(TEST_DIR);
+        downloadAssignments(CID, AID, TEST_DIR, false); // false=ungraded only
+        makeFolders(TEST_DIR);
+        removeFiles(TEST_DIR, array("compile.log", "*.[eE][xX][eE]", "*.o"));
+        parent::startTest(); // create list of files to grade
+    }
+
+##4. Upload the Grading Results
+
+After grading is completed, upload the grade and feedback to canvas by overriding the finishTest() function like:
+
+    // Tear down test environment after all tests
+    function finishTest() {
+        uploadGrade(CID, AID, TEST_DIR, 'grade.log');
+        echo "Finished uploading files.\n";
+        parent::finishTest();
+    }
+
+##5. Execute the Script Repeatedly
+
+Schedule the script to repeat every X minutes using cron (Linux, Mac), launchd (Mac) or Task Scheduler (Windows).
+
+For example, use crontab to setup a cron job:
+
+    crontab -e
+
+The comments at the top of the file explain how it works. For example, to run the `testauto.php` script every five minutes add this line:
+
+`*/5 * * * * /usr/bin/php /home/username/autograder/test/testauto.php >> /home/username/autograder/test/autofiles/testauto.log 2>&1`
+
+Save the file and the job will run.
+
+To verify the cron job is running:
+
+    sudo grep -i CRON /var/log/syslog
+
+To stop executing the cron job, edit the crontab file and comment out or remove the schedule line.
