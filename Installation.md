@@ -102,6 +102,8 @@ To download from or upload to Canvas or another LMS, we must first enable or ins
 
 We can test that robo grading works correctly with the `testauto.php` file. Follow the instructions in the file.
 
+    php testauto.php
+
 ## Configuring Git Updates
 
 If you use `git` to install and update Autograder, useful files to exclude from updating are:
