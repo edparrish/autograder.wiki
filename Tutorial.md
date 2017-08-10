@@ -387,7 +387,7 @@ The comments at the top of the file explain how it works. For example, to run th
 
 `*/5 * * * * /usr/bin/php /home/username/autograder/test/testauto.php >> /home/username/autograder/test/autofiles/testauto.log 2>&1`
 
-Save the file and the job will run.
+Save the file, exit crontab and the job will run.
 
 To verify the cron job is running:
 
