@@ -337,12 +337,12 @@ We can easily convert a grading script for fully automated (robo) grading. The s
 
 The second step is the same as other grading scripts. All we need to do is add a few commands for the first and last parts.
 
-1. Add two new includes for the setup scripts:
+### 1. Add two new includes for the setup scripts:
 
     require_once '/Path/To/autograder/includes/foldermaker.php';
     require_once '/Path/To/autograder/includes/fileremover.php';
 
-2. Identify the course and assignment to download from Canvas.
+### 2. Identify the course and assignment to download from Canvas.
 
 We can get the course ID and assignment ID from the manager application (manager.html). Once we know the numbers we add them to the top of the script, usually after the `TEST_DIR`, like:
 
@@ -350,7 +350,7 @@ We can get the course ID and assignment ID from the manager application (manager
     define('CID', '1234');  // Couse ID from Autograde Manager
     define('AID', '56789'); // Assignment ID from Autograde Manager
 
-3. Download and Prepare Student Files
+### 3. Download and Prepare Student Files
 
 Update the grading script to download ungraded student submissions from Canvas to a grading folder and run the setup commands. For this we override the `startTest()` function like:
 
@@ -364,7 +364,7 @@ Update the grading script to download ungraded student submissions from Canvas t
         parent::startTest(); // create list of files to grade
     }
 
-4. Upload the Grading Results
+### 4. Upload the Grading Results
 
 After grading is completed, upload the grade and feedback to canvas by overriding the `finishTest()` function like:
 
@@ -375,7 +375,7 @@ After grading is completed, upload the grade and feedback to canvas by overridin
         parent::finishTest();
     }
 
-5. Execute the Script Repeatedly
+### 5. Execute the Script Repeatedly
 
 Schedule the script to repeat every X minutes using cron (Linux, Mac), launchd (Mac) or Task Scheduler (Windows).
 
