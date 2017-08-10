@@ -6,7 +6,8 @@ This page describes how to install and set up Autograder.
 2. [Installing the Core Autograder System](#installing-the-core-autograder-system)
 3. [Configuring the Database](#configuring-the-database)
 4. [Configuring the Autograde Manager](#configuring-the-autograde-manager)
-5. [Configuring Git Updates](#configuring-git-updates)
+5. [Configuring Robo Grading](#configuring-robo-grading)
+6. [Configuring Git Updates](#configuring-git-updates)
 
 ## Getting Started
 
@@ -54,7 +55,7 @@ Test the installation by running the `testdb.php` file in the `test` directory.
 
 ## Configuring the Autograde Manager
 
-Autograder provides an optional control panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to the Canvas LMS.
+Autograder provides an optional management panel in `manager.html` that simplifies downloading assignment files from and uploading feedback to the Canvas LMS.
 
 The manager application has the following directory structure:
 
@@ -63,7 +64,11 @@ The manager application has the following directory structure:
       |- css folder and file(s)
       |- js folder and file(s)
 
-1. First put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
+1. In order to communicate with Canvas or another LMS, first enable or install php curl.
+
+    Ubuntu: sudo apt-get install php-curl
+
+2. Next put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
     - Copy the `manager.html` file and its associated subdirectories with their files, from the Autograder directory to the web server main directory.
 
@@ -71,23 +76,31 @@ The manager application has the following directory structure:
 
     - Change the apache configuration files to include a path to the Autograder directory.
 
-2. Configure the manager by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following information as described below.
+3. Configure the manager by opening the `canvasAPI.php` file in the `ajax` subfolder and updating the following information as described below.
 
         a. $canvasDomain
         b. $token
         c. TIMEZONE
 
-3. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
+4. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
 
     `https://cabrillo.instructure.com/api/v1`
 
-4. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
+5. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
-5. To display the correct date and time, update the TIMEZONE setting. For supported timezones see: <http://php.net/manual/en/timezones.php>
+6. To display the correct date and time, update the TIMEZONE setting. For supported timezones see: <http://php.net/manual/en/timezones.php>
 
 Test the **Autograde Manager** web page by opening the `manager.html` page from localhost. Select a course in the drop-down box and view the assignments.
 
 Make sure to save a copy of the configuration settings in case of problems.
+
+## Configuring Robo Grading
+
+The idea behind fully automatic (robo) grading is to allow student to test their work multiple times before it is due. Allowing students to test their solutions before the final submission enables them to correct errors and better understand requirements. Iteration is part of programming or any discipline that requires refinement of a work product.
+
+To download from or upload to Canvas or another LMS, we must first enable or install php curl as described in [Configuring Fully Automated Grading](#configuring-fully-automated-grading). No other configuration is required.
+
+We can test that robo grading works correctly with the `testauto.php` file. Follow the instructions in the file.
 
 ## Configuring Git Updates
 
@@ -109,4 +122,3 @@ If you use `git` to install and update Autograder, useful files to exclude from 
     dbconvars.php
 
 Add this list to the `exclude` file in the folder `.git/info/` of Autograder.
-
