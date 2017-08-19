@@ -66,7 +66,7 @@ The manager application has the following directory structure:
 
 1. In order to communicate with Canvas or another LMS, first enable or install php curl.
 
-    Windows XAMPP:
+    **Windows XAMPP:**
 
         1. Go to XAMPP folder: C:\xampp\php.
 
@@ -82,7 +82,7 @@ The manager application has the following directory structure:
 
         4. Restart Apache before refreshing the page.
 
-    Ubuntu: `sudo apt-get install php-curl`
+    **Ubuntu:** In a terminal windows type `sudo apt-get install php-curl`
 
 2. Next put the manager files into a convenient subdirectory of the web server main directory using a technique like one of the following:
 
