@@ -98,9 +98,9 @@ The manager application has the following directory structure:
         b. $token
         c. TIMEZONE
 
-4. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this URL would be:
+4. The `$canvasDomain` is the URL for the Canvas API for your college. For Cabrillo College this domain would be:
 
-    `https://cabrillo.instructure.com/api/v1`
+    `cabrillo.instructure.com`
 
 5. The `$token` is a cryptographically unique string of characters and numbers you must generate in Canvas. To generate the token, login to Canvas, go to "Accounts" and "Settings" and click on the "New Access Token" button. Copy the long string into the `canvasAPI.php` file and assign it to `$token`.
 
