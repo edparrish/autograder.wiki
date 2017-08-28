@@ -23,8 +23,9 @@ The normal workflow is:
 6. When finished grading, upload the grade.log file of every student to Canvas using `manager.html`, or manually by copy-pasting into Canvas.
 
 In addition, there are various utility scripts for:
--Creating a CSV file of folder names created by Canvas and the student name. This is useful to address the students by name in the grading report.
--Creating a web page of student photos with student names. This is useful for learning student names.
+
+- Creating a CSV file of folder names created by Canvas and the student name. This is useful to address the students by name in the grading report.
+- Creating a web page of student photos with student names. This is useful for learning student names.
 
 ## More Information
 
