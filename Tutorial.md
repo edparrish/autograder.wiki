@@ -358,9 +358,10 @@ Update the grading script to download ungraded student submissions from Canvas t
 
     // Setup test environment to run before any grading.
     function startTest() {
-        echo "Deleting all prior folders in ".TEST_DIR.".\n";
         deleteAllFolders(TEST_DIR);
-        downloadAssignments(CID, AID, TEST_DIR, false); // false = ungraded only
+        // false means ungraded assignments only
+        $numDL = downloadAssignments(CID, AID, TEST_DIR, false);
+        if ($numDL == 0) die("No student files to process, exiting\n");
         makeFolders(TEST_DIR);
         removeFiles(TEST_DIR, array("compile.log", "*.[eE][xX][eE]", "*.o"));
         parent::startTest(); // create list of files to grade
@@ -396,3 +397,13 @@ To verify the cron job is running:
     sudo grep -i CRON /var/log/syslog
 
 To stop executing the cron job, edit the crontab file and comment out or remove the schedule line.
+
+To test robo grading scripts, use a Test Student account. In Canvas:
+
+  1. Open your course and select Settings.
+  2. Select "Student View".
+  3. As the Test Student, upload an assignment.
+  4. Run the robo grader and you should see the grade appear in Canvas.
+
+When you leave Student View and revert to the instructor role, you will see that Test Student has a grade and feedback.
+
