@@ -30,6 +30,6 @@ In addition, there are various utility scripts for:
 ## More Information
 
 See the following files for more information:
-- [Installation](https://github.com/edparrish/autograder/wiki/Installation): Installing the autograde5 system
+- [Installation](https://github.com/edparrish/autograder/wiki/Installation): Installing the autograder system
 - [Tutorial](https://github.com/edparrish/autograder/wiki/Tutorial): Tutorial on writing grading scripts
 - [Design](https://github.com/edparrish/autograder/wiki/Design): Design overview and notes
